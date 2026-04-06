@@ -1,0 +1,13 @@
+node_modules/
+.env
+*.log
+tmp/
+cgi-bin/
+.well-known/
+.htaccess 
+# Optional - check if they want .htaccess in git
+# Usually .htaccess on shared hosting is environment specific.
+# But for now I'll include common ignores.
+dist/ 
+coverage/
+.DS_Store

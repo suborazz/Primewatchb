@@ -26,8 +26,14 @@ const apiLimiter = rateLimit({
 });
 app.use("/api", apiLimiter);
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://primewatch.vercel.app",
+  process.env.FRONTEND_URL
+].filter(Boolean);
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL || "http://localhost:5173", // Restrict origin
+  origin: allowedOrigins,
   credentials: true
 }));
 
